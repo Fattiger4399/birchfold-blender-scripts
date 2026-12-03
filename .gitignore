@@ -1,0 +1,9 @@
+# Blender Python pipeline scripts ignore rules
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
