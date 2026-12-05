@@ -1,0 +1,13 @@
+{
+  "name": "birchfold-tevy-glb-decoder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "^4.0.0",
+    "@gltf-transform/extensions": "^4.0.0",
+    "meshoptimizer": "^0.22.0",
+    "pngjs": "^7.0.0",
+    "three": "^0.174.0"
+  }
+}
