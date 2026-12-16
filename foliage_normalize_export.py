@@ -20,9 +20,9 @@ Implements the 3-tier poly-safety normalization strategy from WO-003:
       Probes & isolates as role="highpoly_bake_source" referencing untouched raw/ sources for rpg_foliage_foundry.
 
 Outputs:
-  - 02_assets/external_foliage_library/normalized/<category>/<asset_id>/<asset_id>.fbx + sibling PNGs
-  - 02_assets/external_foliage_library/normalized/normalized_manifest.json
-  - 02_assets/external_foliage_library/normalized/SHA256SUMS.txt
+  - 02_assets/foliage/external_foliage_library/normalized/<category>/<asset_id>/<asset_id>.fbx + sibling PNGs
+  - 02_assets/foliage/external_foliage_library/normalized/normalized_manifest.json
+  - 02_assets/foliage/external_foliage_library/normalized/SHA256SUMS.txt
 """
 
 import argparse
@@ -40,7 +40,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(r"d:\Pipeline")
-LIB_ROOT = ROOT / "02_assets" / "external_foliage_library"
+LIB_ROOT = ROOT / "02_assets/foliage" / "external_foliage_library"
 RAW_ROOT = LIB_ROOT / "raw"
 NORM_ROOT = LIB_ROOT / "normalized"
 DROPIN_ROOT = LIB_ROOT / "_manual_dropin"

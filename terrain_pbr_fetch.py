@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "02_assets/external_terrain_pbr"
+ASSETS = ROOT / "02_assets/materials_pbr/external_terrain_pbr"
 RENDER = ROOT / "renders/terrain_pbr"
 SETS = {
     "pine_needles_floor": "forrest_ground_03",

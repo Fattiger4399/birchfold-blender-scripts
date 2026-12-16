@@ -13,6 +13,7 @@ import OpenImageIO as oiio
 from mathutils import Matrix, Vector
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
+from asset_library_paths import migrated_path
 from qa_stage5 import actual
 from unity7_placements import inventory
 MASTER=ROOT/'04_master/birchfold_master.blend'
@@ -99,7 +100,7 @@ def assets(out,models,keys):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--package',type=Path,default=ROOT/'05_unity_export');args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []);out=args.package.resolve();data=load(out/'material_manifest.json');bpy.ops.wm.open_mainfile(filepath=str(MASTER),load_ui=False);s=bpy.context.scene;s.frame_set(21);keys=set(inventory(s));report={}
     for path,digest in data['source'].items():
-        with (ROOT/path).open('rb') as handle:check(digest==hashlib.file_digest(handle,'sha256').hexdigest(),'Changed source '+path)
+        with migrated_path(path).open('rb') as handle:check(digest==hashlib.file_digest(handle,'sha256').hexdigest(),'Changed source '+path)
     report.update(terrain(out,s));report.update(placements(out,s,keys));report.update(assets(out,data['models'],keys));from unity7_preview import plate
     report['preview']=plate(out,data['models']).relative_to(ROOT).as_posix();report['status']='PASS';path=out/'data/qa_stage7.json';path.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8');print('PASS: {independent_assets} assets (+ water), {architecture} architecture, {poi} POI, {static_total} total static, {instances} GN instances, {referenced_textures} textures; RAW {raw_bytes} bytes'.format(**report),flush=True)
 

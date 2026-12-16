@@ -12,6 +12,8 @@ import sys
 import bpy
 
 ROOT=Path(__file__).resolve().parents[1]; SCRIPTS=ROOT/'scripts';sys.path.insert(0,str(SCRIPTS))
+from asset_library_paths import library_paths
+
 BLENDER=Path(r'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe');MASTER=ROOT/'04_master/birchfold_master.blend';OUT=ROOT/'05_unity_export';WORK=ROOT/'.unity7-work';PACKAGE=WORK/'package'
 
 def sha(path):
@@ -22,7 +24,7 @@ def dump(path,data):
 
 def load(path):return json.loads(path.read_text('utf8'))
 
-def source_hashes():return {p.relative_to(ROOT).as_posix():sha(p) for p in [MASTER,*sorted((ROOT/'02_assets').glob('*.blend'))]}
+def source_hashes():return {p.relative_to(ROOT).as_posix():sha(p) for p in [MASTER,*sorted(library_paths('ch01'))]}
 
 def child(script,*args,master=False):
     cmd=[str(BLENDER),'--background','--factory-startup',*([str(MASTER)] if master else []),'--threads','4','--python-exit-code','1','--python',str(SCRIPTS/script),'--',*map(str,args)];subprocess.run(cmd,check=True,cwd=ROOT)

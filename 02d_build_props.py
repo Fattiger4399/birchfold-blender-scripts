@@ -14,7 +14,7 @@ from village_kit import craft as c, studio, camera, instance, ink
 from nature_kit import Sheet, reference, points, place, cove, capture
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'renders/stage_2/props'
-LIB=ROOT/'02_assets/props_narrative.blend'
+LIB=ROOT/'02_assets/props/props_narrative.blend'
 ASSETS=('Asset_Rain_Barrel','Asset_Blighted_Trough','Asset_Blight_Crystal','Asset_Supply_Basket','Asset_Travel_Rations','Asset_Village_Clutter')
 PARTS=('Handcart','Split firewood','Grain sacks','Pine crate','Tin lantern')
 VIEWS=('01_narrative_props_hero','02_village_clutter_kit')

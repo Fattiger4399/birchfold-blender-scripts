@@ -13,6 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from asset_library_paths import migrated_path
 from unity7_assets import principled, require
 
 BLENDER = Path(r'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe')
@@ -131,7 +132,10 @@ def main():
     from stage8_preview import cutaway
     from qa_stage8 import verify
     baseline = json.loads((PACKAGE/'material_manifest.json').read_text('utf8')); orig = {m['name']:m for m in baseline['models']}
-    source = {n:baseline['source'][n] for n in ('04_master/birchfold_master.blend','02_assets/arch_wooden_church.blend','02_assets/arch_farmhouses.blend')}
+    baseline_hashes = {migrated_path(p).relative_to(ROOT).as_posix(): digest
+                       for p, digest in baseline['source'].items()}
+    source = {p: baseline_hashes[p] for p in ('04_master/birchfold_master.blend',
+              '02_assets/architecture/arch_wooden_church.blend', '02_assets/architecture/arch_farmhouses.blend')}
     for path,digest in source.items():
         if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=digest: raise ValueError(f'Stage 7 textures/geometry no longer match the current source: {path}')
     with tempfile.TemporaryDirectory(prefix='.stage8-',dir=ROOT) as td:

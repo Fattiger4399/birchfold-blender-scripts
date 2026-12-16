@@ -5,7 +5,7 @@ WO-001 Blender 5.2 Studio Inspector & Card Renderer (02-blender)
 Run with Blender 5.2 exclusively:
   & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python-exit-code 1 --python d:/Pipeline/scripts/foliage_render_catalog.py
 
-For every asset in 02_assets/external_foliage_library/catalog.json:
+For every asset in 02_assets/foliage/external_foliage_library/catalog.json:
   1. Imports the primary 3D model (.gltf / lod0.glb / .blend) in a clean scene.
   2. Measures true geometry stats (vertices, triangles, WxDxH in meters, mesh count,
      max texture resolution, detected PBR channels) and writes them back to catalog.json.
@@ -29,7 +29,7 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(r"d:\Pipeline")
-LIB_ROOT = ROOT / "02_assets" / "external_foliage_library"
+LIB_ROOT = ROOT / "02_assets/foliage" / "external_foliage_library"
 CATALOG_PATH = LIB_ROOT / "catalog.json"
 RENDER_ROOT = ROOT / "renders" / "foliage_donors"
 CARDS_ROOT = RENDER_ROOT / "_cards"

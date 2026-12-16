@@ -108,7 +108,7 @@ def main():
         except Exception as e:check(key,False,error=f'{type(e).__name__}: {e}')
     seams={}
     for stem,names,views in [('arch_farmhouses',HOUSES,VIEWS[:2]),('arch_walls_fences',WALLS,VIEWS[2:])]:
-        path=ROOT/'02_assets'/(stem+'.blend');run(stem,library,path,names,views)
+        path=ROOT/'02_assets/architecture'/(stem+'.blend');run(stem,library,path,names,views)
         for name in names:run(name,linked_asset,path,name,seams)
     if all(n in seams for n in WALLS[4:]):
         error=max(section_gap(a,b) for a,b in zip(seams[WALLS[4]],seams[WALLS[5]]))

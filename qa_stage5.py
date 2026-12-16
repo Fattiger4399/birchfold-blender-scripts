@@ -195,7 +195,7 @@ def ecology(land,blocks,atlas):
                 farmcounts[i]+=inside(xy,polygon).sum();p=np.asarray(polygon);rim_distance=np.minimum(rim_distance,near_line(xy,np.vstack((p,p[0]))))
             check('散布/收割田沿而非田心',max(rim_distance)<5,田沿最远米=round(float(max(rim_distance)),3),测量='所有干草簇至源图八个农田多边形最近边的平面距离')
         expected='nature_trees.blend' if tree else 'nature_foliage_rocks.blend';lib=obj.library
-        if not is_dry and (not lib or Path(bpy.path.abspath(lib.filepath,library=lib.parent)).resolve()!=ROOT/'02_assets'/expected or obj.is_missing):provenance.append(name)
+        if not is_dry and (not lib or Path(bpy.path.abspath(lib.filepath,library=lib.parent)).resolve()!=ROOT/'02_assets/foliage'/expected or obj.is_missing):provenance.append(name)
         if is_spruce:
             tall+=n;d=near_line(xy,water);offsite[name]=int(((z<31.99)&(d>32)).sum());scales.extend(np.linalg.norm(mat[:,:3,:3],axis=1).ravel());p=texture(blight,xy)
             mixerr+=int(((p<.35-1e-5) if 'Blighted' in name else (p>.35+1e-5)).sum())

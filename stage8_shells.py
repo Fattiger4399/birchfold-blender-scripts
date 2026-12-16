@@ -76,7 +76,7 @@ def tag_source(kind, p):
     tree.balance(); tags=np.zeros(len(p.xyz),'B'); rear=np.zeros_like(p.xyz)
     treads=[]; stones=[]; thickness=[]
     libs=set(bpy.data.libraries)
-    with bpy.data.libraries.load(str(ROOT/'02_assets'/(lib+'.blend')),link=True) as (_,dst): dst.collections=[asset]
+    with bpy.data.libraries.load(str(ROOT/'02_assets/architecture'/(lib+'.blend')),link=True) as (_,dst): dst.collections=[asset]
     col=dst.collections[0]; scene=bpy.context.scene.collection
     linked=col not in scene.children[:]
     if linked: scene.children.link(col)
@@ -272,7 +272,7 @@ def build(kind, output):
     door['unity_local_y_open_deg']=100.; door['blender_local_z_open_deg']=-100.
     collider,stations=ramp(kind,base)
     bound=[hx-(.332 if church else .34),hy-(.332 if church else .34)]
-    report=dict(source_asset=asset, source_blend=f'02_assets/{lib}.blend',source_fbx=f'05_unity_export/models/{asset}.fbx',floor_z=0.,cap_z=CUT,
+    report=dict(source_asset=asset, source_blend=f'02_assets/architecture/{lib}.blend',source_fbx=f'05_unity_export/models/{asset}.fbx',floor_z=0.,cap_z=CUT,
                 interior_bounds_blender=[[-bound[0],-bound[1],0.],[*bound,3.35 if not church else 3.95]],
                 door_open_blender_deg=-100.,door_open_axis_blender_local=[0,0,1],door_open_axis_blender_world=[0,0,1],door_open_world_blender_deg=100.,
                 door_width_m=width,door_hinge_blender=pivot.tolist(),door_hinge_rest_euler_blender_deg=[180.,0.,0.],door_open_unity_local_y_deg=100.,

@@ -5,7 +5,7 @@ WO-003 Offline FBX Re-Open QA & Verification Contact Sheet Builder (02-blender)
 Run with Blender 5.2 exclusively:
   & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python-exit-code 1 --python d:/Pipeline/scripts/qa_foliage_normalized.py
 
-Verifies EVERY exported FBX in 02_assets/external_foliage_library/normalized/normalized_manifest.json:
+Verifies EVERY exported FBX in 02_assets/foliage/external_foliage_library/normalized/normalized_manifest.json:
   1. Re-opens each FBX in a clean factory scene with use_image_search=False (no external search paths).
   2. Asserts bottom pivot |min_z| < 0.5 mm across all LODs.
   3. Asserts strict LOD hierarchy (_LOD0 > _LOD1 [> _LOD2]) and polycount budget compliance.
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(r"d:\Pipeline")
-LIB_ROOT = ROOT / "02_assets" / "external_foliage_library"
+LIB_ROOT = ROOT / "02_assets/foliage" / "external_foliage_library"
 NORM_ROOT = LIB_ROOT / "normalized"
 MANIFEST_PATH = NORM_ROOT / "normalized_manifest.json"
 SHA_PATH = NORM_ROOT / "SHA256SUMS.txt"

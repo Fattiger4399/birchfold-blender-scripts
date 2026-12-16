@@ -168,7 +168,7 @@ def detail_image(scene,studio,point,offset,width,name,tempdir):
 def make_library(stem,entries):
     bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;scene.unit_settings.system='METRIC'
     is_house=stem=='arch_farmhouses';grade=-.36 if is_house else -.018
-    OUT.mkdir(parents=True,exist_ok=True);dest=craft.ROOT/'02_assets'/(stem+'.blend');dest.parent.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True,exist_ok=True);dest=craft.ROOT/'02_assets/architecture'/(stem+'.blend');dest.parent.mkdir(exist_ok=True)
     start_materials();sources=[];clouds=[]
     for name,description,build in entries:
         src=bpy.data.collections.new(name);src.asset_mark();src.asset_data.description=description;src.asset_data.tags.new('Birchfold');src.use_fake_user=True

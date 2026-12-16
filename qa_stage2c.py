@@ -129,7 +129,7 @@ def main():
         except Exception as e:check(key,False,error=f'{type(e).__name__}: {e}')
     pixels.OUT=OUT
     for stem,names,view in (('nature_trees',TREES,'01_trees_lineup'),('nature_foliage_rocks',FLOOR,'02_foliage_and_rocks')):
-        path=ROOT/'02_assets'/(stem+'.blend');run(stem,saved,path,names,view)
+        path=ROOT/'02_assets/foliage'/(stem+'.blend');run(stem,saved,path,names,view)
         for name in names:run(name,item,path,name,names is TREES)
         def image(v):
             with (OUT/(v+'.png')).open('rb') as f:

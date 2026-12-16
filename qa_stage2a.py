@@ -10,7 +10,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 ROOT=Path(__file__).resolve().parents[1]
-LIB=ROOT/'02_assets/arch_wooden_church.blend'
+LIB=ROOT/'02_assets/architecture/arch_wooden_church.blend'
 OUT=ROOT/'renders/stage_2/church'
 ASSET='Asset_Wooden_Church'
 VIEWS=('01_church_hero_34','02_church_tactical_45','03_church_closeup_detail')

@@ -12,6 +12,7 @@ import numpy as np
 from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from asset_library_paths import library_paths
 from qa_stage1 import CHECKS, check, run, png, xyz
 
 ROOT=Path(__file__).resolve().parents[1];MASTER=ROOT/'04_master/birchfold_master.blend';OUT=ROOT/'renders/stage_4'
@@ -68,7 +69,7 @@ def library_ok(data):
     lib=data.library if data else None
     if not lib or data.is_missing:return False
     p=Path(bpy.path.abspath(lib.filepath,library=lib.parent)).resolve()
-    return p.parent==ROOT/'02_assets' and p.is_file()
+    return p in library_paths('ch01') and p.is_file()
 
 
 def provenance(physical,pieces):

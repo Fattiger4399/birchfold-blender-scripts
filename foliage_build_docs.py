@@ -14,9 +14,9 @@ Does:
        renders/foliage_donors/catalog_<category>.png
      plus the master 7-category overview poster:
        renders/foliage_donors/catalog_00_overview.png
-  3. Generates 02_assets/external_foliage_library/LICENSES.md
+  3. Generates 02_assets/foliage/external_foliage_library/LICENSES.md
   4. Runs full QA (SHA256 verification, geometry & PBR checks, non-black image checks)
-     and outputs 02_assets/external_foliage_library/qa_wo001_report.json
+     and outputs 02_assets/foliage/external_foliage_library/qa_wo001_report.json
 """
 
 import datetime
@@ -32,7 +32,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(r"d:\Pipeline")
-LIB_ROOT = ROOT / "02_assets" / "external_foliage_library"
+LIB_ROOT = ROOT / "02_assets/foliage" / "external_foliage_library"
 CATALOG_PATH = LIB_ROOT / "catalog.json"
 LICENSES_PATH = LIB_ROOT / "LICENSES.md"
 QA_PATH = LIB_ROOT / "qa_wo001_report.json"

@@ -163,5 +163,5 @@ def make_library(stem,entries):
         for a in screen.areas:
             if a.type=='VIEW_3D':
                 v=a.spaces.active;v.region_3d.view_perspective='CAMERA';v.shading.color_type='MATERIAL';v.overlay.show_overlays=False;v.clip_end=350
-    dest=ROOT/'02_assets'/(stem+'.blend');dest.parent.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True,parents=True);bpy.context.preferences.filepaths.save_version=0
+    dest=ROOT/'02_assets/foliage'/(stem+'.blend');dest.parent.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True,parents=True);bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True);r.filepath=str(OUT/(view+'.png'));bpy.ops.render.render(write_still=True)

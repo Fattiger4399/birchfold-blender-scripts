@@ -26,7 +26,7 @@ def dress(pois, sites, placements):
     bpy.context.view_layer.update()
     barn, shed = (bpy.data.objects[name] for name in ('house_13', 'house_15'))
     assert (barn.instance_collection.name, shed.instance_collection.name) == ('Asset_Farmhouse_B', 'Asset_Hay_Shed')
-    lib = Path(__file__).resolve().parents[1]/'02_assets'/'props_narrative.blend'
+    lib = Path(__file__).resolve().parents[1]/'02_assets/props'/'props_narrative.blend'
     parts = ('Handcart', 'Split firewood', 'Grain sacks', 'Pine crate', 'Tin lantern')
     with bpy.data.libraries.load(str(lib), link=True, relative=True) as (src, dst):
         assert set(parts) <= set(src.objects)

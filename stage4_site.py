@@ -1,6 +1,7 @@
 """Stage 4 shared, terrain-only survey and portable collection instances. Blender Python."""
 import math
 from numbers import Real
+from asset_library_paths import library_paths
 from pathlib import Path
 
 import bpy
@@ -75,7 +76,7 @@ def owned_folder(parent, name):
 
 def _asset(name):
     if not _assets:
-        for file in sorted((ROOT / '02_assets').glob('*.blend')):
+        for file in sorted(library_paths('ch01')):
             with bpy.data.libraries.load(str(file), link=True) as (src, _):
                 for key in src.collections:
                     if key.startswith('Asset_'):

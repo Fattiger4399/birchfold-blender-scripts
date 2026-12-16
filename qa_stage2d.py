@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(Path(__file__).re
 import qa_stage2a as pixels
 from qa_stage2b import measure,unit
 
-LIB=ROOT/'02_assets/props_narrative.blend';OUT=ROOT/'renders/stage_2/props'
+LIB=ROOT/'02_assets/props/props_narrative.blend';OUT=ROOT/'renders/stage_2/props'
 ASSETS=('Asset_Rain_Barrel','Asset_Blighted_Trough','Asset_Blight_Crystal','Asset_Supply_Basket','Asset_Travel_Rations','Asset_Village_Clutter')
 PARTS={'Handcart','Split firewood','Grain sacks','Pine crate','Tin lantern'}
 VIEWS=('01_narrative_props_hero','02_village_clutter_kit')

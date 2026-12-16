@@ -9,7 +9,7 @@ import numpy as np
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-LIB = ROOT / '02_assets' / 'arch_wooden_church.blend'
+LIB = ROOT / '02_assets/architecture' / 'arch_wooden_church.blend'
 OUT = ROOT / 'renders/stage_2/church'
 ASSET = 'Asset_Wooden_Church'
 GRADE = -1.10  # Preview datum only; the linked collection carries its foundation to -3 m.

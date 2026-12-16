@@ -9,7 +9,7 @@ ecology assets from:
 
 Strict rules:
   - Preserves all downloaded raw files untouched under:
-      02_assets/external_foliage_library/raw/<category>/<asset_id>/
+      02_assets/foliage/external_foliage_library/raw/<category>/<asset_id>/
   - Verifies integrity (MD5 for Poly Haven, SHA256 for tevy) and computes SHA256 for catalog.json.
   - Idempotent & resumable: re-running skips already verified files and supports incremental additions.
   - Never touches BirchfoldUnity/ or 04_master/.
@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Tuple
 import requests
 
 ROOT = Path(r"d:\Pipeline")
-LIB_ROOT = ROOT / "02_assets" / "external_foliage_library"
+LIB_ROOT = ROOT / "02_assets/foliage" / "external_foliage_library"
 RAW_ROOT = LIB_ROOT / "raw"
 MANUAL_DROPIN = LIB_ROOT / "_manual_dropin"
 
